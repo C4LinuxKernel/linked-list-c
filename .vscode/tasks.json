@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+        "label": "Build & Run Linked List Tests",
+        "type": "shell",
+        "command": "gcc",
+        "args": [
+            "-std=c11",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "${workspaceFolder}/linked_list.c",
+            "${workspaceFolder}/test_linked_list.c",
+            "-o",
+            "${workspaceFolder}/test_linked_list.exe"
+        ],
+        "group": {
+            "kind": "test",
+            "isDefault": true
+        },
+        "problemMatcher": [
+            "$gcc"
+        ]
+    },
+    {
+        "label": "Run Linked List Tests",
+        "type": "shell",
+        "dependsOn": "Build & Run Linked List Tests",
+        "command": "${workspaceFolder}/test_linked_list.exe",
+        "group": "test"
+    }
+]
+}
